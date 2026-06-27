@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# uv: keep the lockfile committed for reproducibility
+# (uv.lock is intentionally NOT ignored)
+
+# Fetched market data and caches (re-fetchable from yfinance)
+data/
+
+# Example run artifacts (regenerate with examples/run_analysis.py)
+examples/outputs/
+
+# Editor / OS cruft
+.DS_Store
+.idea/
+.vscode/
+
+# Documentation assets are version-controlled (do NOT ignore docs/assets)

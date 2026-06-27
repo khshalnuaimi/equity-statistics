@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "equity-statistics: A reproducible statistical analysis toolkit for equity returns"
+abstract: >-
+  A Python toolkit and study for the statistical analysis of stock returns:
+  exploratory analysis, Student-t confidence-interval estimation, CAPM beta on
+  returns, hypothesis testing, and a Markowitz efficient-frontier extension, on
+  public market data.
+type: software
+authors:
+  - given-names: Khaled
+    family-names: Alnuaimi
+version: 0.1.0
+date-released: "2026-06-27"
+license: MIT
+repository-code: "https://github.com/khshalnuaimi/equity-statistics"
+keywords:
+  - statistics
+  - finance
+  - equity returns
+  - CAPM
+  - hypothesis testing
+  - confidence intervals
+  - Markowitz
+  - efficient frontier
+  - Sharpe ratio
