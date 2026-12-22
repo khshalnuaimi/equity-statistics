@@ -2,6 +2,7 @@
 
 A reproducible statistical analysis of equity returns: exploratory analysis, confidence-interval estimation, CAPM beta, and hypothesis testing, on public market data.
 
+[![Tests](https://github.com/khshalnuaimi/equity-statistics/actions/workflows/tests.yml/badge.svg)](https://github.com/khshalnuaimi/equity-statistics/actions/workflows/tests.yml)
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
 
