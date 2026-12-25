@@ -115,6 +115,17 @@ def test_tangency_no_excess_return_raises():
         max_sharpe_portfolio(mu, sigma, risk_free_rate=rf, long_only=False)
 
 
+def test_tangency_negative_normalizer_raises():
+    """A risk-free rate above the min-variance return has no tangency maximum."""
+    assets = ["A", "B"]
+    mu = pd.Series([0.01, 0.02], index=assets)
+    sigma = pd.DataFrame(
+        [[0.04, 0.0], [0.0, 0.09]], index=assets, columns=assets
+    )
+    with pytest.raises(ValueError):
+        max_sharpe_portfolio(mu, sigma, risk_free_rate=0.04, long_only=False)
+
+
 def test_efficient_frontier_monotone_and_spans(toy_inputs):
     """The frontier spans [min mu, max mu] and volatility rises with return."""
     mu, sigma = toy_inputs

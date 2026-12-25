@@ -225,6 +225,12 @@ def max_sharpe_portfolio(
     Portfolio
         The maximum-Sharpe weights and their annualized profile.
 
+    Raises
+    ------
+    ValueError
+        If ``long_only=False`` and the entries of ``Sigma^{-1} (mu - r_f)`` do
+        not have a positive sum, so no fully-invested maximum exists.
+
     Notes
     -----
     The numerical solve minimizes the negative Sharpe ratio. The closed-form
@@ -247,7 +253,9 @@ def max_sharpe_portfolio(
         excess = mu - risk_free_rate
         raw = inv @ excess
         denom = float(np.sum(raw))
-        if np.isclose(denom, 0.0):
+        # A negative sum would flip the sign of the solution and return the
+        # minimum-Sharpe portfolio instead of the maximum.
+        if denom <= 0.0 or np.isclose(denom, 0.0):
             raise ValueError(
                 "No unique fully-invested tangency portfolio: the assets' excess "
                 "returns admit no normalizable Sharpe-maximizing mix."

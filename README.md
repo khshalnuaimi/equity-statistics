@@ -17,7 +17,7 @@ The four core analyses answer questions a return series naturally raises:
 - **How does each stock move with the market?** CAPM beta measures systematic risk as the slope of stock returns on market returns, with a confidence interval and a rolling view through time.
 - **Is the average return significantly positive?** Hypothesis testing runs one- and two-sided t-tests on mean returns and reports the statistic, p-value, and decision.
 
-The **portfolio extension** goes one step past coursework: it computes annualized Sharpe ratios per asset and traces a Markowitz efficient frontier (global minimum-variance and maximum-Sharpe tangency portfolios), so the same return panel feeds a small mean-variance optimization.
+The **portfolio extension** computes annualized Sharpe ratios for each asset and traces a Markowitz efficient frontier (global minimum-variance and maximum-Sharpe tangency portfolios), using the same return panel for a small mean-variance optimization.
 
 ## Methods
 
@@ -29,7 +29,7 @@ The **portfolio extension** goes one step past coursework: it computes annualize
 mu_hat  +/-  t_{alpha/2, df} * s / sqrt(n),     df = n - 1
 ```
 
-where `s / sqrt(n)` is the standard error of the mean and `t_{alpha/2, df}` is the upper-`alpha/2` Student-t critical value. The t-distribution (not the normal) is used because the population variance is unknown and estimated from the same sample. Returns are aggregated into calendar quarters, and an interval is reported per quarter at the 90/95/99% levels.
+where `s / sqrt(n)` is the standard error of the mean and `t_{alpha/2, df}` is the upper-`alpha/2` Student-t critical value. The t-distribution (not the normal) is used because the population variance is unknown and estimated from the same sample. Returns are aggregated by calendar quarter, and an interval can be computed for each quarter at any confidence level. The study prints 95% intervals for the first ticker's first eight quarters and 90%, 95% and 99% intervals for its most recent quarter.
 
 **CAPM beta on returns.** Under the market model `r_i = alpha + beta * r_m + epsilon`, beta is
 
@@ -119,8 +119,9 @@ in CVX (21.9) and JPM (13.2).
 | KO    | 1257 | 0.000397 | 0.013477 | -0.7346 |  8.80 | 0.1000 | 0.2139 |
 | SPY   | 1257 | 0.000664 | 0.013226 | -0.5522 | 11.50 | 0.1672 | 0.2100 |
 
-**CAPM beta vs SPY (full sample, 95% CI).** Four of five names are aggressive
-(beta > 1); the consumer-staple KO is defensive.
+**CAPM beta vs SPY (full sample, 95% CI).** Four of the five point estimates are
+above 1, but the 95% interval for CVX includes 1. The consumer staple KO is
+defensive. The interpretation column labels only the point estimate.
 
 | Asset | beta | 95% CI | R² | interpretation |
 |-------|-----:|:------:|----:|:--------------|
@@ -187,6 +188,6 @@ If you use this work, please cite it (see `CITATION.cff`):
 
 ## License
 
-Released under the MIT License — see [`LICENSE`](LICENSE).
+Released under the MIT License — see [`LICENSE`](LICENSE). Prices come from Yahoo Finance through yfinance and are not included in this repository. The MIT License covers only the code. Use of the data is subject to Yahoo's terms. yfinance is not affiliated with Yahoo.
 
 This project is for education and research. It is **not investment advice**, and all results depend on the chosen tickers and date range.
